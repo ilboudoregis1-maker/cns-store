@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNS Corp · Nos applications</title>
+<style>
+:root{--fond:#f3f5fb;--carte:#fff;--texte:#10163a;--doux:#565d7c;--accent:#2438c9}
+@media(prefers-color-scheme:dark){:root{--fond:#0c1026;--carte:#171d3d;--texte:#eef0ff;--doux:#aab0d4;--accent:#8c9bff}}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{font-size:2.2rem;margin:0;letter-spacing:-.02em}
+p{color:var(--doux);margin:4px 0}
+input{box-sizing:border-box;width:100%;padding:12px;margin:20px 0 8px;font:inherit;border:1px solid var(--doux);border-radius:10px;background:var(--carte);color:var(--texte)}
+article{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #8884}
+.ic{flex:none;width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--fond);display:grid;place-items:center;font-size:1.6rem;font-weight:700}
+article div:nth-child(2){flex:1}
+h2{font-size:1.05rem;margin:0}
+a{color:var(--fond);background:var(--accent);padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:600}
+footer{margin-top:28px;color:var(--doux)}
+footer a{background:none;color:var(--accent);padding:0}
+</style></head><body><main>
+<h1>CNS Corp</h1><p>Toutes nos applications, au même endroit.</p>
+<input id="q" type="search" placeholder="Rechercher une application" aria-label="Rechercher">
+<section id="liste"><p>Chargement…</p></section>
+<footer><a href="https://github.com/ilboudoregis1-maker/cns-store/releases/latest/download/cns-store.apk">Installer l’application CNS Store</a></footer>
+</main><script>
+let apps=[];
+function el(t,texte,c){const e=document.createElement(t);if(texte)e.textContent=texte;if(c)e.className=c;return e}
+function montrer(){
+  const q=document.getElementById('q').value.toLowerCase(),l=document.getElementById('liste');
+  l.replaceChildren();
+  apps.filter(a=>a.nom.toLowerCase().includes(q)).forEach(a=>{
+    const r=el('article'),d=el('div');
+    d.append(el('h2',a.nom),el('p',a.description));
+    r.append(el('div',a.nom[0],'ic'),d);
+    if(a.lien.startsWith('https://')){const b=el('a','Télécharger');b.href=a.lien;r.append(b)}
+    else r.append(el('p','Bientôt'));
+    l.append(r)});
+  if(!l.children.length)l.append(el('p','Aucune application trouvée.'));
+}
+document.getElementById('q').oninput=montrer;
+fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{apps=j;montrer()})
+ .catch(()=>document.getElementById('liste').textContent='Impossible de charger. Vérifiez la connexion et réessayez.');
+</script></body></html>
