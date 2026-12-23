@@ -1,43 +1,54 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CNS Corp · Nos applications</title>
+<title>CNS Store</title>
 <style>
-:root{--fond:#f3f5fb;--carte:#fff;--texte:#10163a;--doux:#565d7c;--accent:#2438c9}
-@media(prefers-color-scheme:dark){:root{--fond:#0c1026;--carte:#171d3d;--texte:#eef0ff;--doux:#aab0d4;--accent:#8c9bff}}
+:root{--fond:#fff;--texte:#1f2130;--doux:#5f6478;--ligne:#e4e6ef;--vert:#0b7a5a;--sur:#fff}
+@media(prefers-color-scheme:dark){:root{--fond:#111319;--texte:#eceef6;--doux:#a6abbd;--ligne:#2a2e3b;--vert:#6fdcb5;--sur:#06281d}}
 body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:24px 16px}
-h1{font-size:2.2rem;margin:0;letter-spacing:-.02em}
-p{color:var(--doux);margin:4px 0}
-input{box-sizing:border-box;width:100%;padding:12px;margin:20px 0 8px;font:inherit;border:1px solid var(--doux);border-radius:10px;background:var(--carte);color:var(--texte)}
-article{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #8884}
-.ic{flex:none;width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--fond);display:grid;place-items:center;font-size:1.6rem;font-weight:700}
-article div:nth-child(2){flex:1}
-h2{font-size:1.05rem;margin:0}
-a{color:var(--fond);background:var(--accent);padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:600}
-footer{margin-top:28px;color:var(--doux)}
-footer a{background:none;color:var(--accent);padding:0}
-</style></head><body><main>
-<h1>CNS Corp</h1><p>Toutes nos applications, au même endroit.</p>
-<input id="q" type="search" placeholder="Rechercher une application" aria-label="Rechercher">
-<section id="liste"><p>Chargement…</p></section>
-<footer><a href="https://github.com/ilboudoregis1-maker/cns-store/releases/latest/download/cns-store.apk">Installer l’application CNS Store</a></footer>
-</main><script>
-let apps=[];
+main{max-width:720px;margin:auto;padding:16px}
+a{color:inherit;text-decoration:none}
+input{box-sizing:border-box;width:100%;padding:14px 20px;font:inherit;border:1px solid var(--ligne);border-radius:30px;background:var(--fond);color:var(--texte)}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:28px 0 8px}
+p{margin:0;color:var(--doux)}
+.ligne{display:flex;gap:16px;align-items:center;padding:12px 0}
+.ic{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none;background:var(--vert);color:var(--sur);display:grid;place-items:center;font-size:1.8rem;font-weight:700}
+.grand{width:88px;height:88px}
+.btn{display:block;text-align:center;margin:20px 0;padding:12px;border-radius:10px;background:var(--vert);color:var(--sur);font-weight:700}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.photos img{height:360px;border-radius:14px;border:1px solid var(--ligne);scroll-snap-align:start}
+footer{margin:32px 0;border-top:1px solid var(--ligne);padding-top:16px;color:var(--vert);font-weight:600}
+</style></head><body><main id="page"><p>Chargement…</p></main><script>
+let apps=[],q='';
+const page=document.getElementById('page');
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function el(t,texte,c){const e=document.createElement(t);if(texte)e.textContent=texte;if(c)e.className=c;return e}
-function montrer(){
-  const q=document.getElementById('q').value.toLowerCase(),l=document.getElementById('liste');
-  l.replaceChildren();
+function icone(a,c=''){const i=el('img','','ic '+c);i.alt='';i.onerror=()=>i.replaceWith(el('div',a.nom[0],'ic '+c));i.src=`img/${slug(a.nom)}-icon.jpg`;return i}
+function liste(z){
+  z.replaceChildren();
   apps.filter(a=>a.nom.toLowerCase().includes(q)).forEach(a=>{
-    const r=el('article'),d=el('div');
-    d.append(el('h2',a.nom),el('p',a.description));
-    r.append(el('div',a.nom[0],'ic'),d);
-    if(a.lien.startsWith('https://')){const b=el('a','Télécharger');b.href=a.lien;r.append(b)}
-    else r.append(el('p','Bientôt'));
-    l.append(r)});
-  if(!l.children.length)l.append(el('p','Aucune application trouvée.'));
+    const l=el('a','','ligne'),d=el('div');l.href='#'+slug(a.nom);
+    d.append(el('strong',a.nom),el('p',a.description),el('p','CNS Corp'));
+    l.append(icone(a),d);z.append(l)});
+  if(!z.children.length)z.append(el('p','Aucune application trouvée.'));
 }
-document.getElementById('q').oninput=montrer;
+function montrer(){
+  const a=apps.find(x=>slug(x.nom)===location.hash.slice(1));
+  page.replaceChildren();scrollTo(0,0);
+  if(a){
+    const r=el('a','← Toutes les applications'),t=el('div','','ligne'),d=el('div'),ph=el('div','','photos');r.href='#';
+    d.append(el('h1',a.nom),el('p','CNS Corp'));t.append(icone(a,'grand'),d);
+    const ok=a.lien.startsWith('https://'),b=el(ok?'a':'p',ok?'Installer':'Bientôt disponible','btn');if(ok)b.href=a.lien;
+    for(let n=1;n<=6;n++){const i=el('img');i.alt=`Capture ${n} de ${a.nom}`;i.onerror=()=>i.remove();i.src=`img/${slug(a.nom)}-${n}.jpg`;ph.append(i)}
+    page.append(r,t,b,ph,el('h2','À propos de l’application'),el('p',a.description));
+  }else{
+    const s=el('input'),z=el('div'),f=el('footer'),i=el('a','Installer l’application CNS Store');
+    s.type='search';s.placeholder='Rechercher des applications';s.value=q;s.oninput=()=>{q=s.value.toLowerCase();liste(z)};
+    i.href='https://github.com/ilboudoregis1-maker/cns-store/releases/latest/download/cns-store.apk';f.append(i);
+    page.append(s,el('h2','Applications de CNS Corp'),z,f);liste(z);
+  }
+}
+onhashchange=montrer;
 fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{apps=j;montrer()})
- .catch(()=>document.getElementById('liste').textContent='Impossible de charger. Vérifiez la connexion et réessayez.');
+ .catch(()=>page.textContent='Impossible de charger. Vérifiez la connexion.');
 </script></body></html>
