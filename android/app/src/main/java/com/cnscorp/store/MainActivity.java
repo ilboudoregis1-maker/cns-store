@@ -16,6 +16,7 @@ public class MainActivity extends Activity {
     if (getActionBar() != null) getActionBar().hide();
     w = new WebView(this);
     w.getSettings().setJavaScriptEnabled(true);
+    w.getSettings().setUserAgentString(w.getSettings().getUserAgentString() + " CNSStore");
     w.getSettings().setDomStorageEnabled(true);
     w.setWebViewClient(new WebViewClient() {
       @Override

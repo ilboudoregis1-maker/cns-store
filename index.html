@@ -62,7 +62,7 @@ function montrer(){
     const e=el('div','','hero'),s=el('input'),z=el('div'),f=el('footer'),i=el('a',t.store);
     e.append(el('h1',t.titre),el('p',t.sous));
     s.type='search';s.placeholder=t.chercher;s.value=q;s.oninput=()=>{q=s.value.toLowerCase();liste(z)};
-    i.href='https://github.com/ilboudoregis1-maker/cns-store/releases/latest/download/cns-store.apk';f.append(i,'© CNS Corp');
+    i.href='https://github.com/ilboudoregis1-maker/cns-store/releases/latest/download/cns-store.apk';if(!navigator.userAgent.includes('CNSStore'))f.append(i);f.append('@CNS Corp');
     page.append(e,s,el('h2',t.tout),z,f);liste(z);
   }
 }
