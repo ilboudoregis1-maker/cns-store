@@ -23,6 +23,7 @@ dialog{border:0;padding:0;background:none}dialog img{max-width:94vw;max-height:9
 footer{margin:30px 0;text-align:center;color:var(--doux)}footer a{display:block;color:var(--bleu);font-weight:700}
 </style></head><body><main id="page">…</main><dialog id="zoom"><img alt=""></dialog><script>
 let apps=[],infos={},q='';
+function progres(u,v){const b=document.querySelector('a.btn');if(!b||b.href!==u)return;const f=langue==='fr';b.textContent=v==='ok'?T[langue].installer:v==='err'?(f?'Échec, réessayer':'Failed, retry'):(f?'Téléchargement ':'Downloading ')+v+' %'}
 const lire=k=>{try{return localStorage.getItem(k)}catch(e){return null}},garder=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let langue=lire('langue')||(navigator.language.startsWith('en')?'en':'fr');
 document.documentElement.classList.toggle('sombre',lire('theme')==='sombre');
