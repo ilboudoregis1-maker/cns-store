@@ -3,65 +3,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CNS Store</title><link rel="icon" href="icon.png">
 <style>
-:root{--fond:#f4f7f6;--carte:#fff;--texte:#14201c;--doux:#5b6b65;--vert:#0b7a5a;--sur:#fff;--or:#ffcd50}
-@media(prefers-color-scheme:dark){:root{--fond:#0d1412;--carte:#17211e;--texte:#ecf4f1;--doux:#9fb1aa;--vert:#5fd6ac;--sur:#04261a}}
-body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.5 system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:16px}
-a{color:inherit;text-decoration:none}
-header{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;margin-bottom:14px}
-header img{width:36px;height:36px}
-input{box-sizing:border-box;width:100%;padding:14px 20px;font:inherit;border:0;border-radius:30px;background:var(--carte);color:var(--texte);box-shadow:0 2px 10px #0001}
-.une{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0;scrollbar-width:none}
-.une a{flex:0 0 85%;scroll-snap-align:start;display:flex;gap:14px;align-items:center;padding:22px 18px;border-radius:22px;background:linear-gradient(130deg,#0b7a5a,#08394a);color:#fff}
-.une small{display:block;color:var(--or);font-weight:700}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin:22px 0 10px}
-p{margin:0;color:var(--doux)}
-.ligne{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:10px;border-radius:18px;background:var(--carte)}
+:root{--fond:#f3f7ff;--carte:#fff;--texte:#0f1b3d;--doux:#56638a;--bleu:#1d5cff;--sur:#fff}
+:root.sombre{--fond:#0a1022;--carte:#141c36;--texte:#edf1ff;--doux:#a3aed0;--bleu:#7aa2ff;--sur:#06102e}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}a{color:inherit;text-decoration:none}
+.haut{display:flex;align-items:center;gap:8px;margin-bottom:14px}.haut img{width:38px;height:38px}.haut b{flex:1;font-size:1.3rem}
+button{border:0;border-radius:20px;padding:8px 13px;font:inherit;font-weight:700;background:var(--carte);color:var(--bleu);box-shadow:0 2px 8px #1d5cff22}
+.hero{padding:26px 20px;border-radius:26px;background:linear-gradient(135deg,#1d5cff,#0b2a8f);color:#fff}.hero h1{margin:0;font-size:1.7rem;line-height:1.2}.hero p{margin:8px 0 0;color:#dbe5ff}
+input{box-sizing:border-box;width:100%;padding:14px 20px;margin-top:14px;font:inherit;border:0;border-radius:30px;background:var(--carte);color:var(--texte);box-shadow:0 4px 14px #1d5cff22}
+h2{font-size:1.15rem;margin:24px 0 10px}p{margin:0;color:var(--doux)}
+.ligne{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:12px;border-radius:22px;background:var(--carte);border-left:5px solid var(--c);box-shadow:0 4px 16px #0b2a8f14}
 .ligne div:nth-child(2){flex:1;min-width:0}
-.ic{width:60px;height:60px;border-radius:16px;object-fit:cover;flex:none;background:var(--vert);color:var(--sur);display:grid;place-items:center;font-size:1.6rem;font-weight:800}
-.grand{width:92px;height:92px;border-radius:22px}
-.pastille{padding:7px 14px;border-radius:20px;background:var(--vert);color:var(--sur);font-weight:700;font-size:.85rem}
-.btn{display:block;text-align:center;margin:20px 0;padding:14px;border-radius:30px;background:var(--vert);color:var(--sur);font-weight:700;font-size:1.05rem}
-.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.photos img{height:380px;border-radius:16px;scroll-snap-align:start;cursor:zoom-in}
-dialog{border:0;padding:0;background:none;max-width:96vw}dialog img{max-width:96vw;max-height:90vh;border-radius:12px}dialog::backdrop{background:#000d}
-footer{margin:28px 0;text-align:center;color:var(--doux)}footer a{display:block;color:var(--vert);font-weight:700;margin-bottom:8px}
-</style></head><body><main id="page"><p>Chargement…</p></main><dialog id="zoom"><img alt="Capture agrandie"></dialog><script>
-let apps=[],q='';
-const page=document.getElementById('page'),zoom=document.getElementById('zoom');
-zoom.onclick=()=>zoom.close();
+.ic{width:62px;height:62px;border-radius:17px;object-fit:cover;flex:none;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.6rem;font-weight:800}
+.go{padding:7px 14px;border-radius:20px;background:var(--bleu);color:var(--sur);font-weight:700;font-size:.85rem}
+.btn{display:block;text-align:center;margin:18px 0;padding:15px;border-radius:30px;background:var(--bleu);color:var(--sur);font-weight:800}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}.photos img{height:400px;border-radius:18px;scroll-snap-align:start}
+.puces{display:flex;flex-wrap:wrap;gap:8px}.puces span{padding:7px 13px;border-radius:14px;background:var(--carte);border:1px solid var(--c)}
+dialog{border:0;padding:0;background:none}dialog img{max-width:94vw;max-height:90vh;border-radius:12px}dialog::backdrop{background:#000d}
+footer{margin:30px 0;text-align:center;color:var(--doux)}footer a{display:block;color:var(--bleu);font-weight:700}
+</style></head><body><main id="page">…</main><dialog id="zoom"><img alt=""></dialog><script>
+let apps=[],infos={},q='';
+const lire=k=>{try{return localStorage.getItem(k)}catch(e){return null}},garder=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let langue=lire('langue')||(navigator.language.startsWith('en')?'en':'fr');
+document.documentElement.classList.toggle('sombre',lire('theme')==='sombre');
+const T={fr:{titre:'Des applications faites pour vous',sous:'Découvrez les applications de CNS Corp.',chercher:'Rechercher une application',tout:'Nos applications',voir:'Voir',bientot:'Bientôt',installer:'Installer',retour:'← Retour',apropos:'À propos',plus:'Fonctionnalités',store:'Installer CNS Store',vide:'Aucune application trouvée.'},
+en:{titre:'Apps made for you',sous:'Discover the apps by CNS Corp.',chercher:'Search apps',tout:'Our apps',voir:'View',bientot:'Soon',installer:'Install',retour:'← Back',apropos:'About',plus:'Features',store:'Install CNS Store',vide:'No app found.'}};
+const page=document.getElementById('page'),zoom=document.getElementById('zoom');zoom.onclick=()=>zoom.close();
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function el(t,texte,c){const e=document.createElement(t);if(texte)e.textContent=texte;if(c)e.className=c;return e}
-function image(src,c,alt){const i=el('img','',c);i.loading='lazy';i.alt=alt;i.src=src;return i}
-function icone(a,c=''){const i=image(`img/${slug(a.nom)}-icon.jpg`,'ic '+c,'');i.onerror=()=>i.replaceWith(el('div',a.nom[0],'ic '+c));return i}
-function lien(a){const l=el('a');l.href='#'+slug(a.nom);return l}
+function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function info(a){const d=infos[slug(a.nom)],l=d?d[langue]:[a.description,a.description,[]];return{court:l[0],long:l[1],points:l[2],c:d?d.c:'#1d5cff'}}
+function img(src,c,alt){const i=el('img','',c);i.loading='lazy';i.alt=alt;i.src=src;return i}
+function icone(a){const i=img(`img/${slug(a.nom)}-icon.jpg`,'ic','');i.onerror=()=>i.replaceWith(el('div',a.nom[0],'ic'));return i}
 function liste(z){
-  z.replaceChildren();
+  const t=T[langue];z.replaceChildren();
   apps.filter(a=>a.nom.toLowerCase().includes(q)).forEach(a=>{
-    const l=lien(a),d=el('div');l.className='ligne';
-    d.append(el('strong',a.nom),el('p',a.description));
-    l.append(icone(a),d,el('span',a.lien?'Voir':'Bientôt','pastille'));z.append(l)});
-  if(!z.children.length)z.append(el('p','Aucune application trouvée.'));
+    const f=info(a),l=el('a','','ligne'),d=el('div');l.href='#'+slug(a.nom);l.style.setProperty('--c',f.c);
+    d.append(el('strong',a.nom),el('p',f.court));l.append(icone(a),d,el('span',a.lien?t.voir:t.bientot,'go'));z.append(l)});
+  if(!z.children.length)z.append(el('p',t.vide));
 }
 function montrer(){
-  const a=apps.find(x=>slug(x.nom)===location.hash.slice(1));
-  page.replaceChildren();scrollTo(0,0);
+  const t=T[langue],a=apps.find(x=>slug(x.nom)===location.hash.slice(1));
+  document.documentElement.lang=langue;page.replaceChildren();
+  const h=el('div','','haut'),lg=el('button',langue==='fr'?'EN':'FR'),th=el('button',lire('theme')==='sombre'?'☀':'☾');
+  th.setAttribute('aria-label','Theme');
+  lg.onclick=()=>{langue=langue==='fr'?'en':'fr';garder('langue',langue);montrer()};
+  th.onclick=()=>{const s=document.documentElement.classList.toggle('sombre');garder('theme',s?'sombre':'clair');th.textContent=s?'☀':'☾'};
+  h.append(img('icon.png','',''),el('b','CNS Store'),lg,th);page.append(h);
   if(a){
-    const r=el('a','← Retour'),t=el('div','','ligne'),d=el('div'),ph=el('div','','photos');r.href='#';
-    d.append(el('h1',a.nom),el('p','CNS Corp'));t.append(icone(a,'grand'),d);
-    const ok=a.lien.startsWith('https://'),b=el(ok?'a':'p',ok?'Installer':'Bientôt disponible','btn');if(ok)b.href=a.lien;
-    for(let n=1;n<=6;n++){const i=image(`img/${slug(a.nom)}-${n}.jpg`,'',`Capture ${n} de ${a.nom}`);i.onerror=()=>i.remove();i.onclick=()=>{zoom.firstChild.src=i.src;zoom.showModal()};ph.append(i)}
-    page.append(r,t,b,ph,el('h2','À propos'),el('p',a.description));
+    const f=info(a),r=el('a',t.retour),l=el('div','','ligne'),d=el('div'),ph=el('div','','photos'),p=el('div','','puces');r.href='#';
+    l.style.setProperty('--c',f.c);p.style.setProperty('--c',f.c);
+    d.append(el('strong',a.nom),el('p',f.court),el('p','CNS Corp'));l.append(icone(a),d);
+    const ok=a.lien.startsWith('https://'),b=el(ok?'a':'p',ok?t.installer:t.bientot,'btn');if(ok)b.href=a.lien;
+    for(let n=1;n<=6;n++){const i=img(`img/${slug(a.nom)}-${n}.jpg`,'',`${a.nom} ${n}`);i.onerror=()=>i.remove();i.onclick=()=>{zoom.firstChild.src=i.src;zoom.showModal()};ph.append(i)}
+    f.points.forEach(x=>p.append(el('span',x)));
+    page.append(r,l,b,ph,el('h2',t.apropos),el('p',f.long));
+    if(f.points.length)page.append(el('h2',t.plus),p);
   }else{
-    const h=el('header'),s=el('input'),u=el('div','','une'),z=el('div'),f=el('footer'),i=el('a','Installer l’application CNS Store');
-    h.append(image('icon.png','',''),'CNS Store');
-    s.type='search';s.placeholder='Rechercher des applications';s.value=q;s.oninput=()=>{q=s.value.toLowerCase();u.hidden=!!q;liste(z)};
-    apps.forEach(a=>{const c=lien(a),d=el('div');d.append(el('small','À la une'),el('strong',a.nom),el('div',a.description));c.append(icone(a),d);u.append(c)});
+    const e=el('div','','hero'),s=el('input'),z=el('div'),f=el('footer'),i=el('a',t.store);
+    e.append(el('h1',t.titre),el('p',t.sous));
+    s.type='search';s.placeholder=t.chercher;s.value=q;s.oninput=()=>{q=s.value.toLowerCase();liste(z)};
     i.href='https://github.com/ilboudoregis1-maker/cns-store/releases/latest/download/cns-store.apk';f.append(i,'© CNS Corp');
-    u.hidden=!!q;page.append(h,s,u,el('h2','Toutes les applications'),z,f);liste(z);
+    page.append(e,s,el('h2',t.tout),z,f);liste(z);
   }
 }
-onhashchange=montrer;
-fetch('apps.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{apps=j;montrer()})
- .catch(()=>page.textContent='Impossible de charger. Vérifiez la connexion.');
+onhashchange=()=>{scrollTo(0,0);montrer()};
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json());
+Promise.all([get('apps.json'),get('details.json')]).then(([a,d])=>{apps=a;infos=d;montrer()})
+ .catch(()=>page.textContent='Impossible de charger. Vérifiez la connexion. / Could not load.');
 </script></body></html>

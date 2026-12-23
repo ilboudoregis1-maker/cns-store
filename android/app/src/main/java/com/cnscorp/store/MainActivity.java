@@ -16,6 +16,7 @@ public class MainActivity extends Activity {
     if (getActionBar() != null) getActionBar().hide();
     w = new WebView(this);
     w.getSettings().setJavaScriptEnabled(true);
+    w.getSettings().setDomStorageEnabled(true);
     w.setWebViewClient(new WebViewClient() {
       @Override
       public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
