@@ -10,6 +10,7 @@ cp "$2" "img/$S-icon.jpg"
 shift 2
 n=1
 for f in "$@"; do [ $n -le 6 ] || break; cp "$f" "img/$S-$n.jpg"; n=$((n+1)); done
+bash alleger.sh
 git add -A img
 git commit -qm "Photos : $S"
 git push "https://x-access-token:$(gh auth token)@github.com/ilboudoregis1-maker/cns-store.git" main
